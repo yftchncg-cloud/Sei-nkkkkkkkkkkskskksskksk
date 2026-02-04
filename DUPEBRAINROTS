@@ -1,0 +1,31 @@
+-- LOADER COM PROTEÇÃO
+
+local HttpService = game:GetService("HttpService")
+
+local scripts = {
+    {
+        name = "BrainHub",
+        url = "https://raw.githubusercontent.com/yftchncg-cloud/Name/refs/heads/main/New-brainhub"
+    },
+    {
+        name = "BrainRots 2026",
+        url = "https://raw.githubusercontent.com/yftchncg-cloud/loading-roblox/refs/heads/main/New-brainrots2026"
+    },
+    {
+        name = "Antiban",
+        url = "https://raw.githubusercontent.com/yftchncg-cloud/Namewjb/refs/heads/main/Antiban"
+    }
+}
+
+for _, scriptData in ipairs(scripts) do
+    local success, err = pcall(function()
+        local source = game:HttpGet(scriptData.url)
+        loadstring(source)()
+    end)
+
+    if success then
+        warn("[LOADER] Executado:", scriptData.name)
+    else
+        warn("[LOADER] Erro em", scriptData.name, ":", err)
+    end
+end
